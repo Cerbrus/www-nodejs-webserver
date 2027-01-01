@@ -8,7 +8,7 @@ The build workflow ran lint, the format check, the build, shellcheck on `deploym
 
 ## Where updates can matter
 
-- `Dockerfile`: the base image, and yarn 1 installed with npm because the Node image does not ship it.
+- `Dockerfile`: the base image, and yarn 1 installed with npm because the Node image does not ship it. `express-handlebars` 10 needs Node 26.15.1 or later, so the workflows pin `^26.15.1`; yarn refuses to install on anything older.
 - `src/build.mjs`: esbuild, sass and chokidar build the client bundle and the stylesheet.
 - `package.json`: `typescript` is an alias for TypeScript 6, which typescript-eslint needs; `@typescript/native` is TypeScript 7 and provides `tsc`. Keep both as they are.
 - `tsconfig.json` and `eslint.config.mjs`.
